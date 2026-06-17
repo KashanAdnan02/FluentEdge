@@ -1,0 +1,21 @@
+{
+  "name": "fluentedge",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@fluentedge/api",
+    "dev:extension": "npm run dev --workspace=@fluentedge/extension",
+    "build": "npm run build --workspaces --if-present",
+    "build:api": "npm run compile --workspace=@fluentedge/api",
+    "build:extension": "npm run build --workspace=@fluentedge/extension",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate --workspace=@fluentedge/api"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
